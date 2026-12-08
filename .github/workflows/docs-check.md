@@ -10,8 +10,9 @@ on:
   # One open report at a time: skip the run, and its AI costs, until the last report is closed.
   skip-if-match: "is:issue is:open label:docs-check"
 
-# Only main: the log on #26 dates the README's "docs last checked" badge for the published site.
-if: github.ref == 'refs/heads/main'
+# Only main, as is: the log on #26 dates the README's "docs last checked" badge for the published site.
+# A dispatch with gh-aw's internal aw_context input could make it review a pull request instead.
+if: github.ref == 'refs/heads/main' && !inputs.aw_context
 
 permissions:
   contents: read
