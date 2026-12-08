@@ -1,6 +1,7 @@
 ---
 # Weekly AI review of the English guide against the official docs it links to. Opens one issue
-# (labels: documentation, docs-check) when something is outdated, nothing otherwise.
+# (labels: documentation, docs-check) when something is outdated, and always logs what it checked
+# as a comment on the pinned "Docs check log" issue (#26).
 # Needs the COPILOT_GITHUB_TOKEN secret: a fine-grained personal access token with the
 # "Copilot Requests" account permission. After editing, recompile: see AGENTS.md.
 on:
@@ -14,9 +15,8 @@ permissions:
   issues: read
   copilot-requests: none # personal repository: Copilot usage is billed to COPILOT_GITHUB_TOKEN's owner
 
-# Stop a run before it spends more than 300 AI credits (about $3) in total: 250 for the review here,
-# 50 for the threat detection that checks its report (safe-outputs.threat-detection below).
-max-ai-credits: 250
+# No AI credits limit: -1 turns it off (leaving it out means gh-aw's default of 1,000).
+max-ai-credits: -1
 
 tools:
   github:
@@ -34,8 +34,12 @@ safe-outputs:
     title-prefix: "[docs check] "
     labels: [documentation, docs-check]
     max: 1
+  add-comment:
+    target: 26 # the pinned "Docs check log" issue
+    max: 1
+    max-links: 150 # the log links every official page it read
   threat-detection:
-    max-ai-credits: 50
+    max-ai-credits: -1
 ---
 
 # Weekly docs check
@@ -50,7 +54,7 @@ GHE Launchpad, this repository, is a community walkthrough for setting up GitHub
 
 ## Compare it with the official docs
 
-For each English page, read the official pages it links to and compare the concrete facts:
+For each English page, read every official page it links to, on docs.github.com and learn.microsoft.com alike. Don't skip pages or stop early: the log below lists every page you read. Compare the concrete facts:
 
 - click paths and the names of buttons, menus, tabs and settings
 - required roles, permissions and prerequisites
@@ -70,10 +74,12 @@ Work page by page. Official pages are long: use `grep` to find the parts that ma
 - Wording, style, or detail the guide leaves out on purpose: it's a short walkthrough, and the official docs stay the source of truth.
 - Step 5's handoff: the guide says the customer's Microsoft or GitHub contact enables Copilot. That's intended.
 - The reference videos (`src/data/videos.ts`); they're labeled as recorded in October 2025.
-- Anything you can't back with a quote from the official docs.
+- Anything you can't back with a quote from the official docs. When the official docs neither confirm nor contradict a statement, don't open an issue for it, but list it under "Couldn't verify" in the log.
 - Findings a maintainer already rejected. List the closed reports with `gh issue list --label docs-check --state closed --limit 20 --json title,body,stateReason,closedAt` and skip findings from reports closed in the last 90 days with the state reason `NOT_PLANNED`. Read only their titles and bodies, not the comments.
 
 ## Report
+
+### Outdated statements
 
 If at least one statement is outdated or wrong, create one issue:
 
@@ -81,4 +87,14 @@ If at least one statement is outdated or wrong, create one issue:
 - Body: one section per guide page, with the English and German file paths. For each finding: what the guide says (quote), what the official docs say now (quote and link), and the change you suggest.
 - End the body with: "After fixing, update `lastVerified` on the changed pages in both languages (see AGENTS.md)."
 
-If everything still matches, call `noop` with one sentence, for example: "Checked 11 step pages against 35 official pages: nothing outdated."
+### Log
+
+Every run, whether or not you found anything, add one comment to the "Docs check log" issue, so a maintainer can see what you did. Write it in Markdown, in this order:
+
+1. **Result**, one sentence: for example "Nothing outdated." or "2 outdated statements, reported in the new docs-check issue."
+2. **Coverage**: how many English pages you reviewed, and how many official pages you read out of how many the guide links to.
+3. **Couldn't verify**: each statement the official docs neither confirm nor contradict, with its English file, a quote, and the official pages you searched. Write "None" if there are none.
+4. **Couldn't load**: official pages that were missing or failed to load. Write "None" if there are none.
+5. **Per page**, inside `<details><summary>What I checked on each page</summary>` … `</details>`: one short section per English page with the official pages you read (as links) and the facts you compared, in a few words each, for example "trial length 30 days, 50 licenses: match".
+
+Keep it factual and short. Write the comment last, after any issue, and don't call `noop`.

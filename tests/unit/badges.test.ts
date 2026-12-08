@@ -10,6 +10,14 @@ describe('docsCheckedBadge', () => {
 	it('says "unknown" without usable dates', () => {
 		expect(docsCheckedBadge([]).message).toBe('unknown');
 		expect(docsCheckedBadge([new Date('not a date')])).toMatchObject({ message: 'unknown', color: 'lightgrey' });
+		expect(docsCheckedBadge([], new Date('not a date')).message).toBe('unknown');
+	});
+
+	it('shows the last AI docs check when it is newer than the oldest page', () => {
+		const pages = [new Date('2026-10-23'), new Date('2026-09-01')];
+		expect(docsCheckedBadge(pages, new Date('2026-12-08')).message).toBe('2026-12-08');
+		expect(docsCheckedBadge(pages, new Date('2026-08-01')).message).toBe('2026-09-01');
+		expect(docsCheckedBadge([], new Date('2026-12-08')).message).toBe('2026-12-08');
 	});
 });
 

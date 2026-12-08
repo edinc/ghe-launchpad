@@ -8,14 +8,20 @@ export interface Badge {
 
 const unknown = (label: string): Badge => ({ schemaVersion: 1, label, message: 'unknown', color: 'lightgrey' });
 
-/** The oldest "last checked" date across all pages: the guide is only as current as its stalest page. */
-export function docsCheckedBadge(dates: Date[]): Badge {
+/**
+ * When the guide was last checked: the later of the oldest page's `lastVerified` date (the guide is only
+ * as current as its stalest page) and the last weekly AI docs check, which compares every page.
+ */
+export function docsCheckedBadge(dates: Date[], lastAiCheck?: Date): Badge {
 	const times = dates.map((date) => date.getTime()).filter((time) => !Number.isNaN(time));
-	if (times.length === 0) return unknown('docs last checked');
+	const candidates = times.length > 0 ? [Math.min(...times)] : [];
+	const aiCheck = lastAiCheck?.getTime();
+	if (aiCheck !== undefined && !Number.isNaN(aiCheck)) candidates.push(aiCheck);
+	if (candidates.length === 0) return unknown('docs last checked');
 	return {
 		schemaVersion: 1,
 		label: 'docs last checked',
-		message: new Date(Math.min(...times)).toISOString().slice(0, 10),
+		message: new Date(Math.max(...candidates)).toISOString().slice(0, 10),
 		color: 'blue',
 	};
 }
