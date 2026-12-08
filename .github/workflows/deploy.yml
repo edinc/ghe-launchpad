@@ -98,7 +98,8 @@ jobs:
 
       # Feeds the README's "docs last checked" badge (src/pages/badges/docs-checked.json.ts): the day of the
       # newest log comment the weekly docs check posted on the pinned "Docs check log" issue (#26, the
-      # add-comment target in docs-check.md). Every finished check posts one there, and only then.
+      # add-comment target in docs-check.md). Every finished check on main posts one there, and only then.
+      # It posts as github-actions[bot]; if a GH_AW_GITHUB_TOKEN secret is ever added, use its owner here.
       # If the comments can't be read, the badge falls back to the pages' lastVerified dates.
       - name: Find the last docs check
         env:

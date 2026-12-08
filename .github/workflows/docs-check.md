@@ -10,6 +10,9 @@ on:
   # One open report at a time: skip the run, and its AI costs, until the last report is closed.
   skip-if-match: "is:issue is:open label:docs-check"
 
+# Only main: the log on #26 dates the README's "docs last checked" badge for the published site.
+if: github.ref == 'refs/heads/main'
+
 permissions:
   contents: read
   issues: read
