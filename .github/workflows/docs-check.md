@@ -15,8 +15,12 @@ permissions:
   issues: read
   copilot-requests: none # personal repository: Copilot usage is billed to COPILOT_GITHUB_TOKEN's owner
 
-# No AI credits limit: -1 turns it off (leaving it out means gh-aw's default of 1,000).
-max-ai-credits: -1
+# No AI credits limit of our own: 10,000 is the firewall's hard cap. Leaving it out means gh-aw's default
+# of 1,000, and -1 (off) needs a newer gh-aw firewall than the one this version pins.
+max-ai-credits: 10000
+
+# Room to read every linked official page (a full run took about 3 minutes; the default stop is 20).
+timeout-minutes: 45
 
 tools:
   github:
@@ -39,7 +43,7 @@ safe-outputs:
     max: 1
     max-links: 150 # the log links every official page it read
   threat-detection:
-    max-ai-credits: -1
+    max-ai-credits: 10000
 ---
 
 # Weekly docs check

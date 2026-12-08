@@ -16,16 +16,16 @@ permissions:
 jobs:
   newest:
     name: 🧭 Still the newest commit on main?
-    # Only for a successful CI run of a push to main (or a successful weekly docs check on main) in this
-    # repository, and only while that commit is still the newest on main (for workflow_run, github.sha is
-    # the tip of main when the event fired). That rules out pull requests, forks with a branch named "main",
-    # and re-runs of older runs.
+    # Only for a successful run in this repository: CI for a push to main, while that commit is still the
+    # newest on main (for workflow_run, github.sha is the tip of main when the event fired), or a weekly docs
+    # check on main, which redeploys the tip of main if CI passed for it (even if main moved during the check).
+    # That rules out pull requests, forks with a branch named "main", and re-runs of older CI runs.
     if: >-
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event.workflow_run.conclusion == 'success' &&
-       (github.event.workflow_run.event == 'push' || github.event.workflow_run.name == 'Weekly docs check') &&
        github.event.workflow_run.head_repository.full_name == github.repository &&
-       github.event.workflow_run.head_sha == github.sha)
+       ((github.event.workflow_run.event == 'push' && github.event.workflow_run.head_sha == github.sha) ||
+        github.event.workflow_run.name == 'Weekly docs check'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -103,7 +103,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/docs-check.lock.yml/runs?branch=main&status=success&per_page=20" \
+          if ! runs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/docs-check.lock.yml/runs?branch=main&status=success&per_page=100" \
             --jq '.workflow_runs[] | "\(.id) \(.run_started_at)"'); then
             echo "::warning::Could not read the docs check runs; the badge uses the pages' lastVerified dates."
             exit 0
