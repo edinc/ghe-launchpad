@@ -97,14 +97,15 @@ jobs:
       - run: npm run test:coverage
 
       # Feeds the README's "docs last checked" badge (src/pages/badges/docs-checked.json.ts): the day the agent
-      # of a weekly docs check last finished, across every run and attempt (runs skipped because a report is
-      # open don't count). If the runs can't be read, the badge falls back to the pages' lastVerified dates.
+      # of a weekly docs check last finished successfully, across every run and attempt, whatever a later retry
+      # did (runs skipped because a report is open don't count). If the runs can't be read, the badge falls
+      # back to the pages' lastVerified dates.
       - name: Find the last docs check
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           warn() { echo "::warning::$1; the badge uses the pages' lastVerified dates."; }
-          if ! runs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/docs-check.lock.yml/runs?branch=main&status=success&per_page=100" \
+          if ! runs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/docs-check.lock.yml/runs?branch=main&status=completed&per_page=100" \
             --jq '.workflow_runs[].id'); then
             warn "Could not read the docs check runs"
             exit 0
