@@ -105,7 +105,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           warn() { echo "::warning::$1; the badge uses the pages' lastVerified dates."; }
-          if ! runs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/docs-check.lock.yml/runs?branch=main&status=completed&per_page=100" \
+          if ! runs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/docs-check.lock.yml/runs?branch=main&per_page=100" \
             --jq '.workflow_runs[].id'); then
             warn "Could not read the docs check runs"
             exit 0
