@@ -108,6 +108,8 @@ jobs:
             echo "::warning::Could not read the docs check runs; the badge uses the pages' lastVerified dates."
             exit 0
           fi
+          # Newest attempt first: GitHub lists runs by creation, but a re-run gets a new run_started_at.
+          runs=$(sort -r -k2 <<< "$runs")
           while read -r id started; do
             agent=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '.jobs[] | select(.name == "agent" and .conclusion == "success") | .name') || break
             day=${started:0:10}
