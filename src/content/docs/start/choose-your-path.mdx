@@ -3,7 +3,7 @@ title: Choose your path
 description: Decide between the full GitHub platform (Path A) and Copilot only (Path B) before you start. Both use the same 11 steps.
 sidebar:
   label: Choose your path
-lastVerified: 2026-10-23
+lastVerified: 2026-12-22
 ---
 
 import PathsCompare from '../../../components/diagrams/PathsCompare.astro';
@@ -31,9 +31,13 @@ Will your developers keep their code outside GitHub for now?
 | --- | --- | --- |
 | Organizations | One or more | None |
 | How people get access | Teams in organizations, synced from Entra ID | Enterprise teams synced from Entra ID |
-| Licenses you pay for | GitHub Enterprise per member, plus Copilot | Copilot Business only |
-| Copilot plans | Copilot Business or Copilot Enterprise | Copilot Business |
+| Licenses you pay for | GitHub Enterprise per member, plus Copilot | Copilot only |
+| Copilot plans | Copilot Business, Copilot Enterprise or, if eligible, Copilot access | Copilot Business or, if eligible, Copilot access |
 | Repositories, Actions, security | Yes | Not used |
+
+<Callout type="note" title="Copilot access: a newer option for eligible enterprises">
+Instead of Copilot Business or Copilot Enterprise, you can agree on **Copilot access** with your Microsoft or GitHub contact, ideally before you activate the enterprise in step 4. It isn’t available yet for subscriptions you manage yourself, without an account team. People with a GitHub Enterprise license (Path A) then have no Copilot seat charge; people without one (Path B) get **Copilot Standalone** for a monthly charge per person. Either way, no AI credits are included, so metered usage is billed from the first use. The choice applies to the whole enterprise and can’t be mixed with the other plans. [Compare the billing models](https://docs.github.com/en/enterprise-cloud@latest/copilot/get-started/whats-changing-with-github-enterprise-and-copilot)
+</Callout>
 
 <Callout type="caution" title="Path B: keep people out of organizations">
 The moment someone joins an organization in your enterprise, they use a GitHub Enterprise license. In Path B, don’t create organizations and don’t add anyone to one by accident.
@@ -51,6 +55,7 @@ GitHub no longer creates a special account type for Copilot only. Path B is a st
 
 <DocLinks>
 - [About enterprise accounts for Copilot Business](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/enterprise/about-enterprise-accounts-for-copilot-business)
+- [What’s changing with GitHub Enterprise and Copilot billing](https://docs.github.com/en/enterprise-cloud@latest/copilot/get-started/whats-changing-with-github-enterprise-and-copilot)
 - [About usage-based licenses](https://docs.github.com/en/enterprise-cloud@latest/billing/concepts/enterprise-billing/usage-based-licenses)
 - [Who consumes a GitHub Enterprise license](https://docs.github.com/en/enterprise-cloud@latest/billing/reference/github-license-users)
 - [About GitHub Enterprise Cloud with data residency](https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency)

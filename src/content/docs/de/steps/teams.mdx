@@ -3,7 +3,7 @@ title: Enterprise-Teams anlegen
 description: Bilden Sie Ihre Entra-Gruppen als Enterprise-Teams ab, damit Lizenzen und Zugriff der Gruppenmitgliedschaft folgen. In Variante A verbinden Sie außerdem Organisationen.
 sidebar:
   label: Teams
-lastVerified: 2026-10-23
+lastVerified: 2026-12-22
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -18,7 +18,7 @@ import DocLinks from '../../../../components/DocLinks.astro';
 - Eine Idee für die Benennung, z. B. ein Team pro Entra-Gruppe
 </StepIntro>
 
-Enterprise-Teams bilden Ihre Entra-Gruppen ab. In Schritt 9 vergeben Sie Copilot-Lizenzen an diese Teams. Tritt also jemand in Entra ID einer Gruppe bei oder verlässt sie, folgt die Lizenz der Mitgliedschaft.
+Enterprise-Teams bilden Ihre Entra-Gruppen ab. Wenn Sie in Schritt 9 Copilot-Lizenzen an diese Teams vergeben, folgt die Lizenz der Mitgliedschaft, sobald jemand in Entra ID einer Gruppe beitritt oder sie verlässt.
 
 ## Ein Team pro Gruppe anlegen
 
@@ -37,7 +37,7 @@ Enterprise-Teams bilden Ihre Entra-Gruppen ab. In Schritt 9 vergeben Sie Copilot
 </Steps>
 
 <Callout type="note" title="Obergrenzen">
-Bis zu 2.500 Enterprise-Teams pro Enterprise-Konto, 5.000 Personen pro Team und 1.000 Organisationen pro Team. Wächst eine Entra-Gruppe über 5.000 Mitglieder hinaus, wird ihr Team nicht mehr synchronisiert, bis sie wieder unter der Grenze liegt.
+Bis zu 2.500 Enterprise-Teams pro Enterprise-Konto, 15.000 Personen pro Team und 1.000 Organisationen pro Team. Wächst eine Entra-Gruppe über 15.000 Mitglieder hinaus, wird ihr Team nicht mehr synchronisiert, bis die Gruppe wieder höchstens 15.000 Mitglieder hat.
 </Callout>
 
 ## Variante A: Organisationen verbinden

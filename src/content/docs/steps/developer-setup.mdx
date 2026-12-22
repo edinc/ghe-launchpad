@@ -3,7 +3,7 @@ title: Get developers coding with Copilot
 description: Point IDEs and command-line tools at SUBDOMAIN.ghe.com instead of github.com, sign in with Entra ID and check that Copilot answers.
 sidebar:
   label: Developers
-lastVerified: 2026-10-23
+lastVerified: 2026-12-22
 ---
 
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -116,7 +116,7 @@ copilot login --host SUBDOMAIN.ghe.com
 gh auth login --hostname SUBDOMAIN.ghe.com
 ```
 
-Also signed in to github.com? `gh auth switch` toggles between your accounts, and setting `GH_HOST` to `SUBDOMAIN.ghe.com` makes your enterprise the default.
+Also signed in to github.com? For commands about the repository you’re in, such as `gh repo view`, the GitHub CLI picks the right platform by itself. Others, such as `gh repo list`, default to github.com: set `GH_HOST` to `SUBDOMAIN.ghe.com`, or add `--hostname` where a command supports it, such as `gh api`.
 
 ## Check that it works
 
@@ -134,7 +134,7 @@ The enterprise address isn’t set, or the IDE hasn’t picked it up. Check the 
 <details>
 <summary>Copilot says you don’t have access</summary>
 
-Check that you’re in a team with a Copilot license (step 9) and signed in to `SUBDOMAIN.ghe.com`. Signing out and back in refreshes the license.
+Check that you have a Copilot license from step 9, through a team, an organization or directly, and that you’re signed in to `SUBDOMAIN.ghe.com`. Signing out and back in refreshes the license.
 
 </details>
 

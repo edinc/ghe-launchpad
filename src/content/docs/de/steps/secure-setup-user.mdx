@@ -3,7 +3,7 @@ title: Setup-Benutzer absichern
 description: Legen Sie Passwort und Zwei-Faktor-Authentifizierung für das integrierte Admin-Konto fest und erstellen Sie das Token, das Sie für die Bereitstellung brauchen.
 sidebar:
   label: Setup-Benutzer absichern
-lastVerified: 2026-11-04
+lastVerified: 2026-12-22
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -81,7 +81,9 @@ Wer dieses Token besitzt, kann Benutzer in Ihrem Enterprise-Konto anlegen und en
 <details>
 <summary>Der Link in der E-Mail zum Festlegen des Passworts ist abgelaufen</summary>
 
-Das übliche Zurücksetzen des Passworts per E-Mail funktioniert für den Setup-Benutzer nicht, und im [GitHub-Supportportal](https://support.github.com) kann sich noch niemand mit einem GHE.com-Konto anmelden. Bitten Sie deshalb sofort Ihren Microsoft- oder GitHub-Ansprechpartner um einen neuen Link für das Passwort des Setup-Benutzers und nennen Sie Ihre Subdomain `SUBDOMAIN.ghe.com`. Eröffnen Sie, wenn möglich, zusätzlich ein Ticket im Portal.
+Das übliche Zurücksetzen des Passworts per E-Mail funktioniert für den Setup-Benutzer nicht. Eröffnen Sie ein Ticket im [GitHub-Supportportal](https://support.github.com), bitten Sie um einen neuen Link für das Passwort des Setup-Benutzers und nennen Sie Ihre Subdomain `SUBDOMAIN.ghe.com`. GHE.com-Konten melden sich im Portal per Single Sign-On an, was der Setup-Benutzer nicht kann. Klicken Sie deshalb auf **Can’t sign in?** und füllen Sie das Formular aus.
+
+Informieren Sie auch Ihren Microsoft- oder GitHub-Ansprechpartner, vor allem wenn das Formular eine GitHub-Enterprise-Lizenzdatei verlangt, die Sie nicht haben.
 
 </details>
 

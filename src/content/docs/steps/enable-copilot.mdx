@@ -3,7 +3,7 @@ title: Get Copilot enabled
 description: Ask your Microsoft or GitHub contact to enable Copilot, check that it arrived, and set the Copilot policies before anyone gets a license.
 sidebar:
   label: Enable Copilot
-lastVerified: 2026-10-23
+lastVerified: 2026-12-22
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -22,7 +22,7 @@ For enterprises on GHE.com, Copilot is switched on from GitHub’s side. You ask
 
 ## 1. Ask your contact
 
-Send your Microsoft or GitHub contact a short note with your company name, your `SUBDOMAIN.ghe.com` address, the fact that the enterprise is activated, and roughly how many people will use Copilot. Your contact enables Copilot for your enterprise and tells you when it’s done.
+Send your Microsoft or GitHub contact a short note with your company name, your `SUBDOMAIN.ghe.com` address, the fact that the enterprise is activated, roughly how many people will use Copilot, and the plan you want: Copilot Business, Copilot Enterprise (Path A only) or, if you’re eligible, [Copilot access](/ghe-launchpad/start/choose-your-path/#side-by-side). Your contact enables Copilot for your enterprise and tells you when it’s done.
 
 <Callout type="wait" title="Don’t wait idle">
 Continue with single sign-on (step 6), provisioning (step 7) and teams (step 8) in the meantime.
@@ -32,7 +32,7 @@ Continue with single sign-on (step 6), provisioning (step 7) and teams (step 8) 
 
 <ClickPath path="Your enterprise > Billing and licensing > Licensing" />
 
-You should see **Copilot** with a **Manage** button. If the page says **Contact support to enable**, or the Copilot card or **Manage** button is missing, Copilot isn’t enabled yet; let your contact know.
+You should see **Copilot** with a **Manage** button. With Copilot access, the section is called **Copilot access**. If the page says **Contact support to enable**, or the Copilot card or **Manage** button is missing, Copilot isn’t enabled yet; let your contact know.
 
 ## 3. Set the Copilot policies
 
@@ -42,7 +42,7 @@ Decide what Copilot may do before anyone gets a license.
 
 <Steps>
 
-1. Set **Policies for enterprise-assigned users**. They apply to everyone who gets Copilot directly from the enterprise, which is how you’ll assign licenses in step 9.
+1. Set **Policies for enterprise-assigned users**. They apply to everyone who gets Copilot directly from the enterprise in step 9. People who get it through an organization, as with Copilot Enterprise, follow that organization’s policies instead, wherever you let organizations decide.
 
 2. In the **Privacy** section, decide whether to allow **Suggestions matching public code**. It’s allowed by default.
 
@@ -51,6 +51,10 @@ Decide what Copilot may do before anyone gets a license.
 4. Check **Agents** and **MCP** in the sidebar for the policies on Copilot agents and MCP servers.
 
 </Steps>
+
+<Callout type="caution" title="With Copilot access: keep paid usage on and set a budget">
+No AI credits are included, so metered usage is billed from the first use. Leave the **AI credits paid usage** policy enabled, otherwise people can’t use features that consume AI credits. Before you assign access in step 9, [set a budget](https://docs.github.com/en/enterprise-cloud@latest/copilot/tutorials/budgets/getting-started-with-budget-controls) and turn on **Stop usage when budget limit is reached**; without it, a spending limit only sends alerts.
+</Callout>
 
 <Callout type="note" title="Path A: organizations can have their own rules">
 For policies you set to let organizations decide, each organization chooses its own setting. If someone belongs to several organizations, the least restrictive setting wins.

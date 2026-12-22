@@ -3,7 +3,7 @@ title: Entwickler mit Copilot starten lassen
 description: Richten Sie IDEs und Kommandozeilen-Tools auf SUBDOMAIN.ghe.com statt auf github.com aus, melden Sie sich mit Entra ID an und prüfen Sie, ob Copilot antwortet.
 sidebar:
   label: Entwickler
-lastVerified: 2026-10-23
+lastVerified: 2026-12-22
 ---
 
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -116,7 +116,7 @@ copilot login --host SUBDOMAIN.ghe.com
 gh auth login --hostname SUBDOMAIN.ghe.com
 ```
 
-Sie sind auch bei github.com angemeldet? `gh auth switch` wechselt zwischen Ihren Konten, und wenn Sie `GH_HOST` auf `SUBDOMAIN.ghe.com` setzen, wird Ihr Enterprise-Konto zum Standard.
+Sie sind auch bei github.com angemeldet? Bei Befehlen zum aktuellen Repository, z. B. `gh repo view`, wählt die GitHub CLI die richtige Plattform selbst. Andere, z. B. `gh repo list`, nutzen standardmäßig github.com: Setzen Sie `GH_HOST` auf `SUBDOMAIN.ghe.com` oder ergänzen Sie `--hostname`, wenn der Befehl diese Option kennt, z. B. `gh api`.
 
 ## Prüfen, ob es funktioniert
 
@@ -134,7 +134,7 @@ Die Adresse des Enterprise-Kontos ist nicht gesetzt, oder die IDE hat sie nicht 
 <details>
 <summary>Copilot meldet, dass Sie keinen Zugriff haben</summary>
 
-Prüfen Sie, ob Sie Mitglied eines Teams mit Copilot-Lizenz sind (Schritt 9) und ob Sie bei `SUBDOMAIN.ghe.com` angemeldet sind. Wenn Sie sich ab- und wieder anmelden, wird die Lizenz aktualisiert.
+Prüfen Sie, ob Sie eine Copilot-Lizenz aus Schritt 9 haben (über ein Team, eine Organisation oder direkt) und ob Sie bei `SUBDOMAIN.ghe.com` angemeldet sind. Wenn Sie sich ab- und wieder anmelden, wird die Lizenz aktualisiert.
 
 </details>
 

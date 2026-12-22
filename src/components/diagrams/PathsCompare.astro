@@ -28,9 +28,9 @@ const t = de
 			orgs: 'Organisationen + Teams',
 			repos: 'Repos, Actions, Security …',
 			teams: 'Enterprise-Teams (keine Orgs)',
-			copilot: 'Copilot Business',
+			copilot: 'Copilot',
 			aNote: ['Code liegt auf GitHub', 'Lizenzen: GitHub Enterprise + Copilot'],
-			bNote: ['Code bleibt in Azure DevOps, GitLab …', 'Lizenzen: nur Copilot Business'],
+			bNote: ['Code bleibt in Azure DevOps, GitLab …', 'Lizenzen: nur Copilot'],
 		}
 	: {
 			a: 'Path A · Full platform',
@@ -39,9 +39,9 @@ const t = de
 			orgs: 'Organizations + teams',
 			repos: 'Repos, Actions, security …',
 			teams: 'Enterprise teams (no orgs)',
-			copilot: 'Copilot Business',
+			copilot: 'Copilot',
 			aNote: ['Code lives on GitHub', 'Licenses: GitHub Enterprise + Copilot'],
-			bNote: ['Code stays in Azure DevOps, GitLab …', 'Licenses: Copilot Business only'],
+			bNote: ['Code stays in Azure DevOps, GitLab …', 'Licenses: Copilot only'],
 		};
 
 const labels =
@@ -57,8 +57,8 @@ const labels =
 	label(540, 292, t.bNote, { size: 15, cls: 'sk-text--soft' });
 
 const description = de
-	? 'Skizze im Vergleich: Bei Variante A enthält das Enterprise-Konto Organisationen mit Teams, Repositories, Actions und Security; Mitglieder benötigen eine GitHub-Enterprise- und eine Copilot-Lizenz. Bei Variante B gibt es keine Organisationen, nur Enterprise-Teams mit Copilot Business; der Code bleibt in Azure DevOps, GitLab oder anderswo.'
-	: 'Sketch comparing both paths: in Path A the enterprise holds organizations with teams, repositories, Actions and security; members need a GitHub Enterprise and a Copilot license. In Path B there are no organizations, only enterprise teams with Copilot Business; the code stays in Azure DevOps, GitLab or elsewhere.';
+	? 'Skizze im Vergleich: Bei Variante A enthält das Enterprise-Konto Organisationen mit Teams, Repositories, Actions und Security; Mitglieder benötigen eine GitHub-Enterprise- und eine Copilot-Lizenz. Bei Variante B gibt es keine Organisationen, nur Enterprise-Teams mit Copilot; der Code bleibt in Azure DevOps, GitLab oder anderswo.'
+	: 'Sketch comparing both paths: in Path A the enterprise holds organizations with teams, repositories, Actions and security; members need a GitHub Enterprise and a Copilot license. In Path B there are no organizations, only enterprise teams with Copilot; the code stays in Azure DevOps, GitLab or elsewhere.';
 ---
 
 <figure class="sk-figure sk-figure--wide">

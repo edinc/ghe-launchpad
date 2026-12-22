@@ -3,7 +3,7 @@ title: Enterprise-Konto aktivieren
 description: Wandeln Sie die Testversion in ein kostenpflichtiges Enterprise-Konto um, damit Copilot freigeschaltet werden kann, und erfahren Sie, wofür Sie bezahlen.
 sidebar:
   label: Aktivieren
-lastVerified: 2026-10-23
+lastVerified: 2026-12-22
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -13,11 +13,13 @@ import DoneWhen from '../../../../components/DoneWhen.astro';
 import DocLinks from '../../../../components/DocLinks.astro';
 
 <StepIntro step="activate-enterprise">
-- Das Azure-Abonnement aus Schritt 3 oder eine Kreditkarte bzw. ein PayPal-Konto
+- Das Azure-Abonnement aus Schritt 3 oder eine Kreditkarte
 - Die Freigabe der Person, die das Budget verantwortet
 </StepIntro>
 
 In einer Testversion ist Copilot nicht verfügbar. Die Aktivierung macht aus Ihrer Testversion ein kostenpflichtiges Enterprise-Konto, sodass Ihr Ansprechpartner Copilot in Schritt 5 freischalten kann. Das ist jederzeit während des Testzeitraums möglich.
+
+Interessieren Sie sich für **Copilot access** statt Copilot Business oder Copilot Enterprise? Sprechen Sie mit Ihrem Microsoft- oder GitHub-Ansprechpartner, bevor Sie aktivieren; [hier sehen Sie die Unterschiede](/ghe-launchpad/de/start/choose-your-path/#im-direkten-vergleich).
 
 ## Aktivieren
 
@@ -27,7 +29,7 @@ In einer Testversion ist Copilot nicht verfügbar. Die Aktivierung macht aus Ihr
 
 2. Klicken Sie auf **Activate enterprise**.
 
-3. Wählen Sie die Zahlungsart: Ihr verbundenes Azure-Abonnement, eine Kreditkarte oder PayPal.
+3. Wählen Sie die Zahlungsart: Ihr verbundenes Azure-Abonnement oder eine Kreditkarte.
 
 4. Folgen Sie den Anweisungen, um zu bestätigen.
 
@@ -37,10 +39,10 @@ In einer Testversion ist Copilot nicht verfügbar. Die Aktivierung macht aus Ihr
 
 - **GitHub-Enterprise-Lizenzen werden nach Nutzung abgerechnet.** Sie bezahlen jeden Monat für die tatsächlich genutzten Lizenzen, nicht für eine feste Anzahl an Lizenzplätzen. Eine Lizenz zählt einmal pro Person, die sie im Laufe des Monats genutzt hat.
 - **Wer keine Lizenz belegt:** Personen im Enterprise-Konto, die keiner Organisation angehören, Enterprise-Owner, die in keiner Organisation sind, und der Setup-Benutzer.
-- **Copilot** wird ab Schritt 9 separat für jede Person mit Lizenz abgerechnet.
+- **Copilot** wird ab Schritt 9 separat abgerechnet, je nach gewähltem Plan.
 
 <Callout type="tip" title="Variante B: keine GitHub-Enterprise-Lizenzen">
-Ohne Organisationen bleiben Ihre Benutzer sogenannte „unaffiliated users“. Sie bezahlen für Copilot-Business-Lizenzen, nicht für GitHub-Enterprise-Lizenzen.
+Ohne Organisationen bleiben Ihre Benutzer sogenannte „unaffiliated users“. Sie bezahlen für Copilot, nicht für GitHub-Enterprise-Lizenzen.
 </Callout>
 
 ## Erledigt, wenn …

@@ -3,7 +3,7 @@ title: Assign Copilot licenses
 description: Give Copilot Business licenses to your enterprise teams, start with a pilot group, and know how changes are billed.
 sidebar:
   label: Assign licenses
-lastVerified: 2026-10-23
+lastVerified: 2026-12-22
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -41,7 +41,29 @@ License one small group first, let them try step 10, then add the remaining team
 
 ## Path A: Copilot Enterprise
 
-Assigning licenses directly to teams and people gives them **Copilot Business**. For **Copilot Enterprise**, enable Copilot for specific organizations instead: on the same Copilot page, under organization access, allow specific organizations and choose the plan for each.
+Assigning licenses directly to teams and people gives them **Copilot Business**. For **Copilot Enterprise**, enable Copilot for specific organizations instead: on the same Copilot page, under organization access, allow specific organizations and choose the plan for each. The owners of those organizations then [assign the licenses to their members](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-organization/manage-access/grant-access).
+
+## If you agreed on Copilot access
+
+[Copilot access](/ghe-launchpad/start/choose-your-path/#side-by-side) replaces Copilot Business and Copilot Enterprise in your whole enterprise, so follow these steps instead of the ones above. Everyone still needs a seat, including people who already have a GitHub Enterprise license.
+
+<ClickPath path="Your enterprise > Billing and licensing > Licensing" />
+
+<Steps>
+
+1. In the **Copilot access** section, click **Manage**.
+
+2. On the **All members** tab, click **Assign access**, then search for and select the people.
+
+3. Click **Review access**, check the charges and confirm with **Assign access**.
+
+</Steps>
+
+**Remove access** takes effect at the end of the billing cycle; until then, the person can keep using Copilot.
+
+<Callout type="tip" title="Prefer enterprise teams">
+People you assign one by one don’t follow your Entra groups, so you have to add and remove them yourself. Copilot access works with enterprise teams too, but GitHub’s docs only show the clicks for single members so far; check the [current instructions](https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-access/grant-access).
+</Callout>
 
 ## Watch
 
