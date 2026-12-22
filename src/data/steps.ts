@@ -179,7 +179,7 @@ export const steps: Step[] = [
 		needs: ['enable-copilot', 'teams'],
 		focus: ['copilot'],
 		checks: [
-			{ text: { en: 'Copilot is assigned to your enterprise teams (or single users).', de: 'Copilot ist Ihren Enterprise-Teams (oder einzelnen Benutzern) zugewiesen.' } },
+			{ text: { en: 'Copilot is assigned: through enterprise teams, an organization or directly to single users.', de: 'Copilot ist zugewiesen: über Enterprise-Teams, eine Organisation oder direkt an einzelne Benutzer.' } },
 			{ text: { en: 'A pilot user sees Copilot as active on `SUBDOMAIN.ghe.com`.', de: 'Ein Pilotbenutzer sieht Copilot auf `SUBDOMAIN.ghe.com` als aktiv.' } },
 		],
 	},

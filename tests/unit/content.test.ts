@@ -214,7 +214,7 @@ describe('facts corrected by the docs check', () => {
 		{ lang: 'de', limit: '15.000', old: /(?<!\d)5\.000/, regions: ['EU', 'Australien', 'Brasilien', 'Indien', 'Japan', 'USA'] },
 	])('$lang has the current team limit and every data residency region', ({ lang, limit, old, regions }) => {
 		const teams = read(lang, 'steps/teams.mdx');
-		expect(teams.split(limit).length - 1).toBe(2);
+		expect(teams.split(limit).length - 1).toBe(3);
 		expect(teams).not.toMatch(old);
 		const region = read(lang, 'steps/prepare.mdx').split('\n').find((line) => line.startsWith('- **Region:**'))!;
 		for (const name of regions) expect(region).toContain(name);
@@ -233,9 +233,18 @@ describe('facts corrected by the docs check', () => {
 			expect(read(lang, slug), slug).toContain(section);
 		}
 		expect(read(lang, 'start/choose-your-path.mdx')).toContain('**Copilot Standalone**');
-		expect(read(lang, 'steps/enable-copilot.mdx')).toContain('**AI credits paid usage**');
-		const assign = read(lang, 'steps/assign-licenses.mdx');
-		for (const button of ['**Assign licenses**', '**Assign access**', '**Review access**']) expect(assign).toContain(button);
+		const enable = read(lang, 'steps/enable-copilot.mdx');
+		expect(enable.split('\n').find((line) => line.includes('**Contact support to enable**'))).toContain('**Copilot access**');
+		const budget = enable.match(/<Callout type="caution"[^>]*>([\s\S]*?)<\/Callout>/)![1];
+		for (const setting of ['**AI credits paid usage**', '**Stop usage when budget limit is reached**']) expect(budget).toContain(setting);
+
+		// Each billing model has its own click sequence; a button from the other one would leave readers stuck.
+		const clicks = (heading: RegExp) => {
+			const part = read(lang, 'steps/assign-licenses.mdx').split(/^## /m).find((text) => heading.test(text))!;
+			return part.split('\n').filter((line) => /^\d\. /.test(line)).flatMap((line) => [...line.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]));
+		};
+		expect(clicks(/^.*Copilot Business/)).toEqual(['Copilot', 'Manage', 'Enterprise Teams', 'All members', 'Assign licenses', 'Add licenses']);
+		expect(clicks(/^.*Copilot access/)).toEqual(['Copilot access', 'Manage', 'All members', 'Assign access', 'Review access', 'Assign access']);
 	});
 
 	it.each(['en', 'de'])('%s doesn’t offer PayPal to new signups or gh auth switch across platforms', (lang) => {
