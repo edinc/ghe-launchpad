@@ -3,7 +3,7 @@ title: Get developers coding with Copilot
 description: Point IDEs and command-line tools at SUBDOMAIN.ghe.com instead of github.com, sign in with Entra ID and check that Copilot answers.
 sidebar:
   label: Developers
-lastVerified: 2026-10-23
+lastVerified: 2026-12-22
 ---
 
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -116,7 +116,7 @@ copilot login --host SUBDOMAIN.ghe.com
 gh auth login --hostname SUBDOMAIN.ghe.com
 ```
 
-Also signed in to github.com? `gh auth switch` toggles between your accounts, and setting `GH_HOST` to `SUBDOMAIN.ghe.com` makes your enterprise the default.
+Also signed in to github.com? Inside a repository, the GitHub CLI picks the right platform by itself. Elsewhere it defaults to github.com: set `GH_HOST` to `SUBDOMAIN.ghe.com`, or name the host in the command if it has a `--hostname` option, such as `gh api`.
 
 ## Check that it works
 

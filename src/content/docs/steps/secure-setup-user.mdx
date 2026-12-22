@@ -3,7 +3,7 @@ title: Secure the setup user
 description: Set the password and two-factor authentication for the built-in admin account, and create the token you need for provisioning.
 sidebar:
   label: Secure the setup user
-lastVerified: 2026-11-04
+lastVerified: 2026-12-22
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -81,7 +81,9 @@ Anyone with this token can create and remove users in your enterprise. Pass it t
 <details>
 <summary>The link in the email to set the password has expired</summary>
 
-The usual password reset by email doesn’t work for the setup user, and nobody can sign in to the [GitHub Support portal](https://support.github.com) with a GHE.com account yet. So ask your Microsoft or GitHub contact right away for a new link to set the setup user’s password, and include your subdomain `SUBDOMAIN.ghe.com`. If you can, also open a ticket in the portal.
+The usual password reset by email doesn’t work for the setup user. Open a ticket in the [GitHub Support portal](https://support.github.com), ask for a new link to set the setup user’s password and include your subdomain `SUBDOMAIN.ghe.com`. The portal signs in GHE.com accounts through single sign-on, which the setup user can’t use, so click **Can’t sign in?** and fill out the form.
+
+Tell your Microsoft or GitHub contact too, especially if the form asks for a GitHub Enterprise license file you don’t have.
 
 </details>
 

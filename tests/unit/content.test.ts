@@ -206,6 +206,46 @@ describe('setup user password email', () => {
 	});
 });
 
+describe('facts corrected by the docs check', () => {
+	const read = (lang: string, slug: string) => pages.find((p) => p.lang === lang && p.slug === slug)!.text;
+
+	it.each([
+		{ lang: 'en', limit: '15,000', old: /(?<!\d)5,000/, regions: ['EU', 'Australia', 'Brazil', 'India', 'Japan', 'US'] },
+		{ lang: 'de', limit: '15.000', old: /(?<!\d)5\.000/, regions: ['EU', 'Australien', 'Brasilien', 'Indien', 'Japan', 'USA'] },
+	])('$lang has the current team limit and every data residency region', ({ lang, limit, old, regions }) => {
+		const teams = read(lang, 'steps/teams.mdx');
+		expect(teams.split(limit).length - 1).toBe(2);
+		expect(teams).not.toMatch(old);
+		const region = read(lang, 'steps/prepare.mdx').split('\n').find((line) => line.startsWith('- **Region:**'))!;
+		for (const name of regions) expect(region).toContain(name);
+	});
+
+	it.each(['en', 'de'])('%s sends a locked-out setup user to the support form that works without single sign-on', (lang) => {
+		const troubleshooting = read(lang, 'steps/secure-setup-user.mdx').split('<details>')[1].split('</details>')[0];
+		expect(troubleshooting).toContain('https://support.github.com');
+		expect(troubleshooting).toContain('**Can’t sign in?**');
+		expect(troubleshooting).toContain('`SUBDOMAIN.ghe.com`');
+	});
+
+	it.each(['en', 'de'])('%s explains Copilot access wherever the buttons or the billing differ', (lang) => {
+		const section = lang === 'en' ? '/ghe-launchpad/start/choose-your-path/#side-by-side' : '/ghe-launchpad/de/start/choose-your-path/#im-direkten-vergleich';
+		for (const slug of ['steps/activate-enterprise.mdx', 'steps/enable-copilot.mdx', 'steps/assign-licenses.mdx']) {
+			expect(read(lang, slug), slug).toContain(section);
+		}
+		expect(read(lang, 'start/choose-your-path.mdx')).toContain('**Copilot Standalone**');
+		expect(read(lang, 'steps/enable-copilot.mdx')).toContain('**AI credits paid usage**');
+		const assign = read(lang, 'steps/assign-licenses.mdx');
+		for (const button of ['**Assign licenses**', '**Assign access**', '**Review access**']) expect(assign).toContain(button);
+	});
+
+	it.each(['en', 'de'])('%s doesn’t offer PayPal to new signups or gh auth switch across platforms', (lang) => {
+		expect(read(lang, 'steps/activate-enterprise.mdx')).not.toContain('PayPal');
+		const developers = read(lang, 'steps/developer-setup.mdx');
+		expect(developers).not.toContain('gh auth switch');
+		expect(developers).toContain('`GH_HOST`');
+	});
+});
+
 describe('videos in content', () => {
 	it('only reference known videos', () => {
 		const used = pages.flatMap((p) => [...p.text.matchAll(/<Video id="([^"]+)"/g)].map((m) => m[1]));

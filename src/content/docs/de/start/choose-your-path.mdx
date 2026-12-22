@@ -3,7 +3,7 @@ title: Variante wählen
 description: Entscheiden Sie vor dem Start zwischen der kompletten GitHub-Plattform (Variante A) und nur Copilot (Variante B). Beide nutzen dieselben 11 Schritte.
 sidebar:
   label: Variante wählen
-lastVerified: 2026-10-23
+lastVerified: 2026-12-22
 ---
 
 import PathsCompare from '../../../../components/diagrams/PathsCompare.astro';
@@ -31,9 +31,13 @@ Behalten Ihre Entwickler ihren Code vorerst außerhalb von GitHub?
 | --- | --- | --- |
 | Organisationen | Eine oder mehrere | Keine |
 | Wie Benutzer Zugriff erhalten | Teams in Organisationen, synchronisiert aus Entra ID | Enterprise-Teams, synchronisiert aus Entra ID |
-| Lizenzen, die Sie bezahlen | GitHub Enterprise pro Mitglied, plus Copilot | Nur Copilot Business |
-| Copilot-Pläne | Copilot Business oder Copilot Enterprise | Copilot Business |
+| Lizenzen, die Sie bezahlen | GitHub Enterprise pro Mitglied, plus Copilot | Nur Copilot |
+| Copilot-Pläne | Copilot Business, Copilot Enterprise oder, falls berechtigt, Copilot access | Copilot Business oder, falls berechtigt, Copilot access |
 | Repositories, Actions, Security | Ja | Nicht genutzt |
+
+<Callout type="note" title="Copilot access: eine neuere Option für berechtigte Unternehmen">
+Statt Copilot Business oder Copilot Enterprise können Sie mit Ihrem Microsoft- oder GitHub-Ansprechpartner **Copilot access** vereinbaren, am besten bevor Sie das Enterprise-Konto in Schritt 4 aktivieren. Für Personen mit GitHub-Enterprise-Lizenz (Variante A) fällt dann keine Copilot-Lizenzgebühr an; Personen ohne diese Lizenz (Variante B) erhalten **Copilot Standalone** gegen eine monatliche Gebühr pro Person. In beiden Fällen wird die Nutzung von Anfang an abgerechnet, ein Inklusivkontingent gibt es nicht. Die Wahl gilt für das gesamte Enterprise-Konto und lässt sich nicht mit den anderen Plänen kombinieren. [Abrechnungsmodelle vergleichen](https://docs.github.com/de/enterprise-cloud@latest/copilot/get-started/whats-changing-with-github-enterprise-and-copilot)
+</Callout>
 
 <Callout type="caution" title="Variante B: Benutzer aus Organisationen heraushalten">
 Sobald jemand einer Organisation in Ihrem Enterprise-Konto beitritt, belegt diese Person eine GitHub-Enterprise-Lizenz. Legen Sie in Variante B keine Organisationen an und fügen Sie niemanden versehentlich einer Organisation hinzu.
@@ -51,6 +55,7 @@ GitHub legt keinen speziellen Kontotyp nur für Copilot mehr an. Variante B ist 
 
 <DocLinks>
 - [Informationen zu Enterprise-Konten für Copilot Business](https://docs.github.com/de/enterprise-cloud@latest/copilot/concepts/enterprise/about-enterprise-accounts-for-copilot-business)
+- [Änderungen bei der Abrechnung von GitHub Enterprise und Copilot](https://docs.github.com/de/enterprise-cloud@latest/copilot/get-started/whats-changing-with-github-enterprise-and-copilot)
 - [Informationen zu nutzungsbasierten Lizenzen](https://docs.github.com/de/enterprise-cloud@latest/billing/concepts/enterprise-billing/usage-based-licenses)
 - [Wer eine GitHub-Enterprise-Lizenz belegt](https://docs.github.com/de/enterprise-cloud@latest/billing/reference/github-license-users)
 - [Informationen zu GitHub Enterprise Cloud mit Datenresidenz](https://docs.github.com/de/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency)
