@@ -247,6 +247,14 @@ describe('facts corrected by the docs check', () => {
 		expect(clicks(/^.*Copilot access/)).toEqual(['Copilot access', 'Manage', 'All members', 'Assign access', 'Review access', 'Assign access']);
 	});
 
+	it.each(['en', 'de'])('%s doesn’t claim the least restrictive Copilot policy always wins across organizations', (lang) => {
+		const callout = read(lang, 'steps/enable-copilot.mdx').match(/<Callout type="note"[^>]*>([\s\S]*?)<\/Callout>/)![1];
+		// Sensitive policies such as public code matching follow the most restrictive organization instead.
+		expect(callout).toContain(lang === 'en' ? 'usually wins' : 'gilt meist');
+		expect(callout).toContain('**Suggestions matching public code**');
+		expect(callout).toContain(`https://docs.github.com/${lang}/enterprise-cloud@latest/copilot/reference/enterprise-administrators/policy-conflicts`);
+	});
+
 	it.each(['en', 'de'])('%s doesn’t offer PayPal to new signups or gh auth switch across platforms', (lang) => {
 		expect(read(lang, 'steps/activate-enterprise.mdx')).not.toContain('PayPal');
 		const developers = read(lang, 'steps/developer-setup.mdx');
