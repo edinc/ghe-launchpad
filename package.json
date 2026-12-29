@@ -22,11 +22,11 @@
     "lockfile:sha512": "node scripts/lockfile-sha512.mjs"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.3",
+    "@astrojs/starlight": "^0.43.4",
     "@fontsource-variable/inter": "^6.0.0",
     "@fontsource/patrick-hand-sc": "^6.0.0",
     "@fontsource/permanent-marker": "^6.0.0",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "roughjs": "^4.6.6",
     "sharp": "^0.35.6",
     "starlight-links-validator": "^0.27.2"
